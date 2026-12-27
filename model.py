@@ -53,3 +53,5 @@ def evaluate(frame, weights=None):
     ranks = scores.rank(ascending=False, method="min").astype(int)
     ranks["Rata-rata ranking"] = ranks.mean(axis=1)
     return matrix, scores, ranks.sort_values("Rata-rata ranking", kind="stable")
+
+# Versi model 2: evaluate menerima bobot sensitivitas dari slider.
