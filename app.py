@@ -29,10 +29,10 @@ st.markdown(
     div[data-testid="stMetric"] {background: #f2f7f6; border: 1px solid #cfe3de;
            border-top: 4px solid #0e7c74; border-radius: 12px; padding: 12px 16px;}
     div[data-testid="stMetricValue"] {color: #0b4f4a;}
-    .winner {background: #fdf3e3; border: 1px solid #f2a33c; border-left: 8px solid #f2a33c;
+    .winner {color: #083f3b; background: #fdf3e3; border: 1px solid #f2a33c; border-left: 8px solid #f2a33c;
            border-radius: 12px; padding: 16px 20px; margin: 6px 0 14px;}
     .winner b {color: #0b4f4a; font-size: 1.15rem;}
-    .method-card {background: white; border: 1px solid #cfe3de; border-top: 5px solid #0e7c74;
+    .method-card {color: #083f3b; background: white; border: 1px solid #cfe3de; border-top: 5px solid #0e7c74;
            border-radius: 12px; padding: 14px 16px; min-height: 168px;}
     .method-card h4 {color: #0b4f4a; margin: 0 0 6px;}
     .method-card p {font-size: .92rem; margin: 0;}
@@ -43,7 +43,7 @@ st.markdown(
            background: #0e5a54; border: 1px dashed #8fc1b5;}
     section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button {
            background: #f2a33c; color: #083f3b; border: none; font-weight: 700;}
-    .stat {background: #f2f7f6; border: 1px solid #cfe3de; border-top: 4px solid #0e7c74;
+    .stat {color: #083f3b; background: #f2f7f6; border: 1px solid #cfe3de; border-top: 4px solid #0e7c74;
            border-radius: 12px; padding: 12px 16px; min-height: 104px;}
     .stat .label {font-size: .85rem; color: #44645f;}
     .stat .value {font-size: 1.9rem; font-weight: 700; color: #0b4f4a; line-height: 1.25;}
