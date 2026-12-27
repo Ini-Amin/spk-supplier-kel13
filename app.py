@@ -154,8 +154,16 @@ with tab_ringkasan:
                 tooltip=["Supplier", "Rata-rata ranking"],
             )
         )
-        labels = bars.mark_text(align="left", dx=6, fontWeight="bold", color=ORANGE).encode(
-            text=alt.Text("Rata-rata ranking:Q", format=".2f"))
+        labels = (
+            alt.Chart(chart_df)
+            .mark_text(align="left", dx=6, fontWeight="bold")
+            .encode(
+                x=alt.X("Rata-rata ranking:Q", scale=alt.Scale(domain=[0, 5.2])),
+                y=alt.Y("Supplier:N", sort=chart_df["Supplier"].tolist()),
+                text=alt.Text("Rata-rata ranking:Q", format=".2f"),
+                color=alt.value(ORANGE),
+            )
+        )
         st.altair_chart((bars + labels).properties(height=270), use_container_width=True)
     with kanan:
         st.subheader("Perbandingan ranking empat metode")
