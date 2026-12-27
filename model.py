@@ -15,7 +15,11 @@ AHP_WEIGHTS = (PAIRWISE / PAIRWISE.sum(axis=0)).mean(axis=1)
 CR = ((PAIRWISE @ AHP_WEIGHTS / AHP_WEIGHTS).mean() - 5) / 4 / 1.12
 
 
-def evaluate(frame):
+def evaluate(frame, weights=None):
+    weights = WEIGHTS if weights is None else np.asarray(weights, dtype=float)
+    if weights.shape != (5,) or (weights < 0).any() or weights.sum() <= 0:
+        raise ValueError("Bobot harus lima angka nonnegatif dengan total lebih dari nol.")
+    weights = weights / weights.sum()
     required = ["Supplier name", *COLUMNS]
     missing = set(required) - set(frame.columns)
     if missing:
@@ -36,15 +40,15 @@ def evaluate(frame):
     local /= local.sum(axis=0)
     utility = np.divide(np.where(cost, high-x, x-low), high-low,
                         out=np.ones_like(x), where=~np.isclose(high, low))
-    weighted = x / np.linalg.norm(x, axis=0) * WEIGHTS
+    weighted = x / np.linalg.norm(x, axis=0) * weights
     best = np.where(cost, weighted.min(axis=0), weighted.max(axis=0))
     worst = np.where(cost, weighted.max(axis=0), weighted.min(axis=0))
     plus = np.linalg.norm(weighted-best, axis=1)
     minus = np.linalg.norm(weighted-worst, axis=1)
     if np.any(plus + minus == 0):
         raise ValueError("Solusi ideal TOPSIS identik. Skor tidak terdefinisi.")
-    scores = pd.DataFrame({"AHP": local @ AHP_WEIGHTS, "SAW": saw @ WEIGHTS,
-                           "SMART": utility @ WEIGHTS, "TOPSIS": minus / (plus + minus)},
+    scores = pd.DataFrame({"AHP": local @ AHP_WEIGHTS, "SAW": saw @ weights,
+                           "SMART": utility @ weights, "TOPSIS": minus / (plus + minus)},
                           index=matrix.index)
     ranks = scores.rank(ascending=False, method="min").astype(int)
     ranks["Rata-rata ranking"] = ranks.mean(axis=1)
