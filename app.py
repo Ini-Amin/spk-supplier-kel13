@@ -154,7 +154,7 @@ with tab_ringkasan:
                 tooltip=["Supplier", "Rata-rata ranking"],
             )
         )
-        labels = bars.mark_text(align="left", dx=6, fontWeight="bold", color=TEAL).encode(
+        labels = bars.mark_text(align="left", dx=6, fontWeight="bold", color=ORANGE).encode(
             text=alt.Text("Rata-rata ranking:Q", format=".2f"))
         st.altair_chart((bars + labels).properties(height=270), use_container_width=True)
     with kanan:
@@ -162,8 +162,8 @@ with tab_ringkasan:
         tampil_ranks = ranks.rename(columns={"Rata-rata ranking": "Rata-rata"})
         tampil_ranks.index.name = "Supplier"
         styled = tampil_ranks.style.format({"Rata-rata": "{:.2f}"}).apply(
-            lambda col: ["background-color:#f2a33c;font-weight:bold" if v == 1 else
-                         "background-color:#bcd9d2" if v == 2 else "" for v in col],
+            lambda col: ["background-color:#f2a33c;color:#083f3b;font-weight:bold" if v == 1 else
+                         "background-color:#bcd9d2;color:#083f3b;font-weight:bold" if v == 2 else "" for v in col],
             subset=["SAW", "AHP", "SMART", "TOPSIS"],
         )
         st.dataframe(styled, use_container_width=True)
@@ -253,7 +253,7 @@ with tab_data:
         best[col] = tampil[col].idxmin() if j < 3 else tampil[col].idxmax()
 
     def sorot(row):
-        return ["background-color:#fdf3e3;font-weight:bold" if best.get(c) == row.name else ""
+        return ["background-color:#fdf3e3;color:#083f3b;font-weight:bold" if best.get(c) == row.name else ""
                 for c in tampil.columns]
 
     st.dataframe(tampil.style.format({c: "{:.2f}" for c in LABELS}).apply(sorot, axis=1),
